@@ -18,6 +18,11 @@
     "*": "prettier -w --ignore-unknown"
   },
   "prettier": "@solvro/config/prettier",
+  "overrides": {
+    "next": {
+      "postcss": "$postcss"
+    }
+  },
   "dependencies": {
     "@adamscybot/react-leaflet-component-marker": "^2.0.3",
     "@hookform/resolvers": "^4.1.0",
@@ -35,7 +40,7 @@
     "leaflet-geosearch": "^4.0.0",
     "lucide-react": "^0.460.0",
     "motion": "^11.14.4",
-    "next": "^15.5.9",
+    "next": "^15.5.31",
     "next-themes": "^0.4.4",
     "prettier": "^3.4.0",
     "react": "^18.3.1",
