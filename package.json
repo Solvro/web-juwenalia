@@ -19,6 +19,9 @@
   },
   "prettier": "@solvro/config/prettier",
   "overrides": {
+    "@solvro/config": {
+      "@commitlint/config-conventional": "~21.1.0"
+    },
     "next": {
       "postcss": "$postcss"
     }
