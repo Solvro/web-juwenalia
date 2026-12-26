@@ -11,9 +11,11 @@ import { cn } from "@/lib/utils";
 import { Button } from "../button";
 
 export function PostPreview({ post }: { post: NewsPost }) {
-  const date = format(post.date_updated ?? post.date_created, "dd MMMM yyyy", {
-    locale: pl,
-  });
+  const publishedAt = post.date_updated ?? post.date_created;
+  const date =
+    publishedAt == null
+      ? null
+      : format(publishedAt, "dd MMMM yyyy", { locale: pl });
   const [showDetails, setShowDetails] = useState(false);
   const contentRef = useRef<HTMLParagraphElement>(null);
   const [isMounted, setIsMounted] = useState(false);
@@ -21,7 +23,7 @@ export function PostPreview({ post }: { post: NewsPost }) {
   useEffect(() => {
     setIsMounted(true);
     if (isMounted && contentRef.current !== null) {
-      contentRef.current.innerHTML = post.content;
+      contentRef.current.innerHTML = post.content ?? "";
     }
   }, [post.content, isMounted]);
 
