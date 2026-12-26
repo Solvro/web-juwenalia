@@ -51,7 +51,7 @@ export function InteractiveMap({ WrMapProps }: Props) {
   return (
     <div>
       <MapContainer
-        center={[51.141_108, 16.945_832]}
+        center={[51.141108, 16.945832]}
         zoom={16}
         scrollWheelZoom={true}
         dragging={false}

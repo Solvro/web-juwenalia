@@ -24,7 +24,7 @@ export function NoMapInfo() {
         />
 
         <div className="z-10">
-          <div className="mb-10 mt-36 font-extrabold leading-[95.625%] md:mt-72">
+          <div className="mt-36 mb-10 leading-[95.625%] font-extrabold md:mt-72">
             <span className="bg-gradient-blue-green bg-clip-text text-[32px] text-transparent sm:text-[54px] lg:text-[96px]">
               MAPA POJAWI SIĘ
             </span>
@@ -40,7 +40,7 @@ export function NoMapInfo() {
           </h1>
 
           <Button
-            className="mb-24 mt-2 sm:mb-52"
+            className="mt-2 mb-24 sm:mb-52"
             onClick={() => {
               window.location.reload();
             }}
@@ -64,7 +64,7 @@ export function NoMapInfo() {
       <Image
         src={Mountain as StaticImageData}
         alt="ilustracja góra"
-        className="pointer-events-none absolute bottom-0 right-0 w-[150px] select-none sm:w-[260px] xl:w-[350px]"
+        className="pointer-events-none absolute right-0 bottom-0 w-[150px] select-none sm:w-[260px] xl:w-[350px]"
       />
     </div>
   );

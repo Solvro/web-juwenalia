@@ -8,7 +8,7 @@ const DEFAULT_IMAGE_MALE = "avatar-man.png";
 const DEFAULT_IMAGE_FEMALE = "avatar-woman.png";
 
 const getForename = (person: Person) =>
-  person.name.split(" ")[0] ?? person.name;
+  person.name.split(" ", 1)[0] ?? person.name;
 
 function PersonCard({ person }: { person: Person }) {
   const defaultImage = getForename(person).endsWith("a")

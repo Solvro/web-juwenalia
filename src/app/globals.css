@@ -1,16 +1,162 @@
-@import "animations.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./animations.css";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@custom-variant dark (&:is(.dark *));
 
-body {
-  font-family: var(--font-montserrat), sans-serif;
-  overflow-x: hidden;
+@theme inline {
+  --font-sans: var(--font-montserrat), sans-serif;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --background-image-gradient-main: radial-gradient(
+    94.87% 94.87% at 90% 70%,
+    hsl(var(--primary)),
+    hsl(var(--secondary))
+  );
+  --background-image-gradient-secondary: radial-gradient(
+    circle at bottom right,
+    hsl(var(--primary)),
+    hsl(var(--secondary))
+  );
+  --background-image-gradient-alt-1: radial-gradient(
+    circle at top center,
+    #59d9e3,
+    #1b78be
+  );
+  --background-image-gradient-alt-2: radial-gradient(
+    circle at right 30%,
+    #ffb77c,
+    #ff6cbf
+  );
+  --background-image-gradient-alt-3: radial-gradient(
+    circle at top right,
+    #9256f5,
+    #dc7e84
+  );
+  --background-image-gradient-blue-green: radial-gradient(
+    100% 120% at 90% 60%,
+    #76b329,
+    #00a2e8
+  );
+  --background-image-gradient-alt-4: radial-gradient(
+    94.87% 94.87% at 90% 70%,
+    #76b329,
+    #00a2e8
+  );
+  --background-image-gradient-alt-5: radial-gradient(
+    119.9% 170.94% at 112.53% 50.47%,
+    #f88002 8.85%,
+    #76b329 74.82%
+  );
+  --background-image-gradient-alt-6: radial-gradient(
+    90.4% 3306.43% at 103.23% 32.24%,
+    #6e2576 2.88%,
+    #82216d 33.17%
+  );
 }
 
-html {
-  overflow-x: hidden;
+@theme {
+  --spacing-90: 22rem;
+  --grid-template-rows-animate-height-open: 1fr;
+  --grid-template-rows-animate-height-closed: 0fr;
+
+  --animate-reveal-arrow: bouncy-arrow-reveal 0.17s
+    cubic-bezier(0.2, 1.2, 0.3, 1.4) forwards;
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-moving-gradient: gradient-swap 3s ease-in-out infinite;
+  --animate-pulsating-circle: pulse-circle 1.5s ease-in-out infinite;
+  --animate-shake: shake 1s ease;
+
+  @keyframes bouncy-arrow-reveal {
+    0% {
+      transform: scale3d(0, 0, 1) rotate(45deg);
+    }
+    100% {
+      transform: scaleX(1) rotate(0deg);
+    }
+  }
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes gradient-swap {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  @keyframes pulse-circle {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.5);
+    }
+  }
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+      transform: translateX(-5px);
+    }
+    20%,
+    40%,
+    60%,
+    80% {
+      transform: translateX(5px);
+    }
+  }
 }
 
 @layer base {
@@ -74,15 +220,17 @@ html {
   * {
     @apply border-border;
   }
+  html {
+    overflow-x: hidden;
+  }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-montserrat), sans-serif;
+    overflow-x: hidden;
   }
-}
-
-.backface-hidden {
-  backface-visibility: hidden;
-}
-
-.rotate-y-180 {
-  transform: rotateY(180deg);
+  /* Tailwind CSS 4 no longer sets the pointer cursor on buttons. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
 }

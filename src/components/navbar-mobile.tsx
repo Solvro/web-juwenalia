@@ -1,4 +1,4 @@
-import { Menu } from "lucide-react";
+import { MenuIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -18,7 +18,7 @@ import {
 } from "@/config/data";
 
 interface NavbarMobileProps {
-  onOpenChange: (open: boolean) => void;
+  onOpenChange: (isOpen: boolean) => void;
   isOpened: boolean;
 }
 
@@ -31,7 +31,7 @@ export function NavbarMobile({ isOpened, onOpenChange }: NavbarMobileProps) {
           onOpenChange(false);
         }}
       >
-        <Menu
+        <MenuIcon
           className="block"
           size={32}
           strokeWidth={2.5}
@@ -102,7 +102,7 @@ export function NavbarMobile({ isOpened, onOpenChange }: NavbarMobileProps) {
           <Button
             as={Link}
             href={TICKETMASTER_URL}
-            className="!w-full !bg-gradient-main !py-4 before:!bg-black/10 [&_*]:hover:!text-white"
+            className="bg-gradient-main! w-full! py-4! before:bg-black/10! hover:**:text-white!"
             variant="default"
             variantColor="white"
           >

@@ -22,7 +22,7 @@ function TabSelector<T>({
   idx: T;
   selectedIdx: T;
   onClick: (event: MouseEvent<HTMLButtonElement>, index: T) => void;
-  refObject?: RefObject<HTMLButtonElement>;
+  refObject?: RefObject<HTMLButtonElement | null>;
 }) {
   const isSelected = idx === selectedIdx;
   return (
@@ -85,7 +85,7 @@ export function TabSelectorBar<T extends readonly string[]>({
   return (
     <ul className="relative flex flex-wrap gap-1 sm:justify-start">
       <div
-        className="absolute bottom-0 -z-10 h-full w-auto rounded-full bg-gradient-blue-green text-white transition-all duration-300"
+        className="bg-gradient-blue-green absolute bottom-0 -z-10 h-full w-auto rounded-full text-white transition-all duration-300"
         ref={markerRef}
         style={markerStyle}
       />
