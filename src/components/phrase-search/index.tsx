@@ -1,12 +1,12 @@
 import { fetchData } from "@/lib/api";
-import type { SearchPhrase } from "@/lib/types";
+import type { SearchPhrase, SearchPhraseDraft } from "@/lib/types";
 
 import { LetterSearch } from "./letter";
 
 export async function PhraseSearch() {
-  let phrases: SearchPhrase[];
+  let phrases: SearchPhraseDraft[];
   try {
-    ({ data: phrases } = await fetchData<{ data: SearchPhrase[] }>(
+    ({ data: phrases } = await fetchData<{ data: SearchPhraseDraft[] }>(
       "items/phrases",
     ));
   } catch (error) {
@@ -15,6 +15,12 @@ export async function PhraseSearch() {
   }
   const currentTime = Date.now();
   const currentPhrase = phrases
+    .filter(
+      (phrase): phrase is SearchPhrase =>
+        phrase.word != null &&
+        phrase.startDate != null &&
+        phrase.intervalHours != null,
+    )
     .map((phrase) => ({
       ...phrase,
       startDateTime: new Date(phrase.startDate).getTime(),

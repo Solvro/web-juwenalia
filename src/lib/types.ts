@@ -3,48 +3,71 @@ import type { ReactNode } from "react";
 
 import type { ORGANISATION_ROLES } from "@/config/data";
 
+// #region --- CMS collections ---
+// Directus lets editors leave every field empty unless it is marked as required,
+// so these types follow the CMS schema rather than what is usually filled in.
+type Edition = string[] | null;
+
 export interface ArtistProps {
   id: number;
-  name: string;
-  description: string;
-  image: string;
-  instagramUrl: string;
-  spotifyUrl: string;
-  isPopular: boolean;
-  events: ArtistEvents[];
-  edition: string;
+  name: string | null;
+  description: string | null;
+  image: string | null;
+  instagramUrl: string | null;
+  spotifyUrl: string | null;
+  isPopular: boolean | null;
+  events: ArtistEvent[];
+  edition: Edition;
 }
 
-interface ArtistEvents {
+interface ArtistEvent {
   id: number;
-  artists_id: number;
-  events_id: EventProps;
+  events_id: {
+    id: number;
+    start_time: string | null;
+    location: EventLocation | null;
+    day: { id: number; date: string | null } | null;
+  } | null;
 }
 
-interface EventArtists {
+interface EventLocation {
   id: number;
-  events_id: number;
-  artists_id: ArtistProps;
+  name: string | null;
+}
+
+interface EventArtist {
+  id: number;
+  artists_id: { id: number; name: string | null } | null;
 }
 
 export interface EventProps {
   id: number;
-  start_time: string;
+  start_time: string | null;
   end_time: string | null;
-  location: { id: number; name: string };
-  day: DayProps;
-  artists: EventArtists[];
+  location: EventLocation | null;
+  artists: EventArtist[];
   name: string | null;
-  edition: string;
+  edition: Edition;
 }
 
 export interface DayProps {
   id: number;
-  day: number;
   events: EventProps[];
-  date: Date | string;
-  edition: string;
+  date: string | null;
+  edition: Edition;
 }
+
+export interface WrLocation {
+  id: number;
+  name: string | null;
+  description: string | null;
+  color: string | null;
+  point: GeoJSONPoint | null;
+  polyline: GeoJSONPolyline | null;
+  isPolyline: boolean | null;
+  edition: Edition;
+}
+// #endregion
 
 export interface NoDataInfoProps {
   errorTitle?: string;
@@ -58,13 +81,18 @@ export interface SearchPhrase {
   intervalHours: number;
 }
 
+/** A phrase as saved in the CMS, where it may still be incomplete. */
+export type SearchPhraseDraft = Pick<SearchPhrase, "uuid"> & {
+  [Key in Exclude<keyof SearchPhrase, "uuid">]: SearchPhrase[Key] | null;
+};
+
 export interface NewsPost {
-  id: string;
-  date_created: string;
+  id: number;
+  date_created: string | null;
   date_updated: string | null;
   title: string;
-  content: string;
-  edition: string;
+  content: string | null;
+  edition: Edition;
 }
 
 // #region --- About Us Page ---
@@ -76,30 +104,28 @@ export type ArrayIndex<T extends readonly unknown[]> = ParseInt<
 type OrganisationRole = keyof typeof ORGANISATION_ROLES;
 
 export interface Organisation {
-  name: string;
-  url: string;
-  logo: string;
-  logoScale?: number;
-  role: (typeof ORGANISATION_ROLES)[OrganisationRole];
-  edition: string;
+  name: string | null;
+  url: string | null;
+  logo: string | null;
+  logoScale: string | null;
+  role: (typeof ORGANISATION_ROLES)[OrganisationRole] | null;
 }
 
 export interface Person {
-  name: string;
-  title?: string;
+  name: string | null;
+  title?: string | null;
   generalRole?: string;
-  image?: string;
-  role: string;
-  edition: string;
+  image?: string | null;
+  role: string | null;
   isCreator?: boolean;
 }
 // #endregion
 
 export interface Faq {
   id: number;
-  question: string;
-  answer: string;
-  edition: unknown;
+  question: string | null;
+  answer: string | null;
+  edition: Edition;
 }
 
 // #region --- Map types ---
@@ -130,12 +156,12 @@ export interface NavLink {
 }
 
 export interface GeoJSONPoint {
-  name: string;
+  type: "Point";
   coordinates: [number, number];
 }
 
 export interface GeoJSONPolyline {
-  name: string;
+  type: "LineString";
   coordinates: [number, number][];
 }
 export interface WrItemPoint {

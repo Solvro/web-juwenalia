@@ -22,8 +22,9 @@ function getColSpan(faq: Faq, sibling: Faq | null): ClassValue {
   if (sibling == null) {
     return null;
   }
-  const textProportion =
-    faq.answer.length / (faq.answer.length + sibling.answer.length);
+  const answerLength = faq.answer?.length ?? 0;
+  const siblingLength = sibling.answer?.length ?? 0;
+  const textProportion = answerLength / (answerLength + siblingLength);
   const columns = Math.round(textProportion * 12);
   if (Number.isNaN(columns) || columns < 1 || columns > 11) {
     console.warn("Unexpected column count", columns);

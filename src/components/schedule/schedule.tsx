@@ -6,11 +6,17 @@ import type { DayProps } from "@/lib/types";
 import { ScheduleClient } from "./schedule-client";
 
 const getDateTimestamp = (date: DayProps["date"]): number => {
+  if (date == null) {
+    return Infinity;
+  }
   const timestamp = new Date(date).getTime();
   return Number.isNaN(timestamp) ? Infinity : timestamp;
 };
 
-const getTimeInMinutes = (time: string): number => {
+const getTimeInMinutes = (time: string | null): number => {
+  if (time == null) {
+    return Infinity;
+  }
   const [hours, minutes] = time.split(":").map(Number);
 
   if (Number.isNaN(hours) || Number.isNaN(minutes)) {

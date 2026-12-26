@@ -40,10 +40,9 @@ function DynamicSchedule({ daysList }: Props): React.ReactElement {
     };
   }, []);
 
-  const days = daysList.map((day) => ({
-    ...day,
-    date: new Date(day.date),
-  }));
+  const days = daysList.flatMap((day) =>
+    day.date == null ? [] : [{ ...day, date: new Date(day.date) }],
+  );
 
   return (
     <div
@@ -97,21 +96,13 @@ function DynamicSchedule({ daysList }: Props): React.ReactElement {
               </div>
 
               {day.events.map((event) => {
-                const eventStart = combineDateAndTime(
-                  day.date,
-                  event.start_time,
-                );
-                const eventEnd =
-                  event.end_time == null
-                    ? null
-                    : combineDateAndTime(day.date, event.end_time);
                 const isOn =
-                  eventEnd == null
-                    ? false
-                    : isWithinInterval(currentTime, {
-                        start: eventStart,
-                        end: eventEnd,
-                      });
+                  event.start_time != null &&
+                  event.end_time != null &&
+                  isWithinInterval(currentTime, {
+                    start: combineDateAndTime(day.date, event.start_time),
+                    end: combineDateAndTime(day.date, event.end_time),
+                  });
                 return <Day isOn={isOn} event={event} key={event.id} />;
               })}
               <HorizontalRule className="opacity-40" />

@@ -1,60 +1,49 @@
 import { fetchData } from "./api";
 import { hasEdition } from "./edition";
-import type {
-  GeoJSONPoint,
-  GeoJSONPolyline,
-  WrItemPoint,
-  WrItemPolyline,
-} from "./types";
+import type { WrItemPoint, WrItemPolyline, WrLocation } from "./types";
 
-interface ResponseType {
-  data: {
-    id: number;
-    name: string;
-    description: string;
-    color: string;
-    point?: GeoJSONPoint;
-    polyline?: GeoJSONPolyline;
-    isPolyline: boolean;
-    edition: unknown;
-  }[];
-}
+type Coordinates = [number, number];
+
+/** GeoJSON stores the longitude first, Leaflet expects the latitude first. */
+const toLatLng = ([longitude, latitude]: Coordinates): Coordinates => [
+  latitude,
+  longitude,
+];
+
+const getDetails = ({ name, description, color }: WrLocation) => ({
+  name: name ?? "",
+  description: description ?? "",
+  color: color ?? "currentColor",
+});
 
 export async function fetchWrMapContent() {
-  const response: ResponseType =
-    await fetchData<ResponseType>("items/locations");
+  const response = await fetchData<{ data: WrLocation[] }>("items/locations");
 
-  const filteredData = response.data.filter((item) => hasEdition(item.edition));
+  const locations = response.data.filter((item) => hasEdition(item.edition));
 
-  const normalizedPoints: WrItemPoint[] = filteredData
-    .map((point) => {
-      return (
-        point.point !== undefined &&
-        !point.isPolyline && {
-          name: point.name,
-          description: point.description,
-          color: point.color,
-          coordinates: point.point.coordinates.toReversed(),
-        }
-      );
-    })
-    .filter((item): item is WrItemPoint => item !== false);
+  const mapPoints = locations.flatMap((location): WrItemPoint[] =>
+    location.isPolyline === true || location.point == null
+      ? []
+      : [
+          {
+            ...getDetails(location),
+            coordinates: toLatLng(location.point.coordinates),
+          },
+        ],
+  );
 
-  const normalizedPolylines: WrItemPolyline[] = filteredData
-    .map((polyline) => {
-      return (
-        polyline.polyline !== undefined &&
-        polyline.isPolyline && {
-          name: polyline.name,
-          description: polyline.description,
-          color: polyline.color,
-          coordinates: polyline.polyline.coordinates.map((point) =>
-            point.toReversed(),
-          ),
-        }
-      );
-    })
-    .filter((item): item is WrItemPolyline => item !== false);
+  const mapPolylines = locations.flatMap((location): WrItemPolyline[] =>
+    location.isPolyline !== true || location.polyline == null
+      ? []
+      : [
+          {
+            ...getDetails(location),
+            coordinates: location.polyline.coordinates.map((point) =>
+              toLatLng(point),
+            ),
+          },
+        ],
+  );
 
-  return { mapPoints: normalizedPoints, mapPolylines: normalizedPolylines };
+  return { mapPoints, mapPolylines };
 }
