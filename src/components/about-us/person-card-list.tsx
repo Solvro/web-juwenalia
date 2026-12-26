@@ -7,8 +7,7 @@ import { cn } from "@/lib/utils";
 const DEFAULT_IMAGE_MALE = "avatar-man.png";
 const DEFAULT_IMAGE_FEMALE = "avatar-woman.png";
 
-const getForename = (person: Person) =>
-  person.name.split(" ", 1)[0] ?? person.name;
+const getForename = (person: Person) => person.name?.split(" ", 1)[0] ?? "";
 
 function PersonCard({ person }: { person: Person }) {
   const defaultImage = getForename(person).endsWith("a")
@@ -26,7 +25,7 @@ function PersonCard({ person }: { person: Person }) {
       <div className="relative h-[125px] w-[125px] overflow-hidden rounded-full">
         <Image
           src={imageSource}
-          alt={`${person.name}'s photo`}
+          alt={person.name == null ? "" : `${person.name}'s photo`}
           fill
           className={cn("absolute inset-0 object-cover", {
             "origin-top scale-125": person.isCreator !== true,
@@ -46,7 +45,7 @@ export function PersonCardList({ people }: { people: Person[] }) {
     >
       {people.map((person) => (
         <li
-          key={`${person.role}-${person.name}`}
+          key={[person.role, person.name].join("-")}
           className="flex justify-center"
         >
           <PersonCard person={person} />

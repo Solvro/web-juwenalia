@@ -8,7 +8,9 @@ async function ArtistsCarousel() {
     const response = await fetchData<{ data: ArtistProps[] }>(
       `items/artists?fields=*,events.*,events.events_id.*,events.events_id.location.*,events.events_id.day.*&filter[edition][_contains]=${CURRENT_EDITION}`,
     );
-    const popularArtists = response.data.filter((artist) => artist.isPopular);
+    const popularArtists = response.data.filter(
+      (artist) => artist.isPopular === true,
+    );
     if (popularArtists.length === 0) {
       return null;
     }
