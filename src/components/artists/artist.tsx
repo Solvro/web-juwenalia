@@ -32,12 +32,11 @@ export function Artist({
   const [flip, setFlip] = useState(false);
   const weekDays = ["NIE", "PON", "WT", "ŚR", "CZW", "PT", "SOB"];
 
-  const days: Date[] = events.map(
-    (event) => new Date(event.events_id.day.date),
-  );
-  const firstValidDay: Date | undefined = days.find(
-    (date) => !Number.isNaN(date.getTime()),
-  );
+  const firstEvent = events.at(0)?.events_id;
+  const firstDate = events
+    .map((event) => event.events_id?.day?.date)
+    .find((date) => date != null);
+  const firstDay = firstDate == null ? null : new Date(firstDate);
 
   return (
     <div
@@ -77,16 +76,18 @@ export function Artist({
         >
           {/* Front side */}
           <div
-            className="backface-hidden absolute inset-0 h-full w-full lg:h-[95%]"
+            className="absolute inset-0 h-full w-full backface-hidden lg:h-[95%]"
             style={{ backfaceVisibility: "hidden", transform: "rotateY(0deg)" }}
           >
-            <Image
-              className="aspect-square h-full w-full rounded-xl object-contain"
-              src={`${API_URL}/assets/${image}`}
-              alt={`Zdjęcie artysty ${name}`}
-              width={441}
-              height={621}
-            />
+            {image != null && (
+              <Image
+                className="aspect-square h-full w-full rounded-xl object-contain"
+                src={`${API_URL}/assets/${image}`}
+                alt={`Zdjęcie artysty ${name ?? ""}`}
+                width={441}
+                height={621}
+              />
+            )}
           </div>
 
           {/* Back side */}
@@ -104,12 +105,12 @@ export function Artist({
 
       <div className="flex w-full flex-row justify-between md:-mt-8 md:px-5">
         <h2 className="max-w-full truncate p-2 text-left text-2xl font-extrabold xl:text-3xl">
-          {name.toUpperCase()}
+          {name?.toUpperCase()}
         </h2>
         {/* div for the IG and Spotify buttons */}
         <div className="z-10 flex min-w-24 items-center justify-end justify-items-end p-1">
           {/* spotify button */}
-          {Boolean(spotifyUrl) && (
+          {spotifyUrl != null && spotifyUrl !== "" && (
             <Link
               href={spotifyUrl}
               target="_black"
@@ -126,7 +127,7 @@ export function Artist({
             </Link>
           )}
           {/* instagram button */}
-          {Boolean(instagramUrl) && (
+          {instagramUrl != null && instagramUrl !== "" && (
             <Link
               role="button"
               href={instagramUrl}
@@ -134,7 +135,7 @@ export function Artist({
               rel="noopener noreferrer"
             >
               <Image
-                className="rounded-xl bg-gradient-to-bl p-1 hover:from-fuchsia-500 hover:to-amber-400 active:from-fuchsia-700 active:to-amber-600"
+                className="rounded-xl bg-linear-to-bl p-1 hover:from-fuchsia-500 hover:to-amber-400 active:from-fuchsia-700 active:to-amber-600"
                 src={`/buttons/ig.svg`}
                 alt="Link do Instagrama artysty."
                 width="43"
@@ -145,29 +146,24 @@ export function Artist({
         </div>
       </div>
       <div className="w-full pr-4 text-sm lg:text-xl">
-        {events.length > 0
-          ? events.slice(0, 1).map((event) => (
-              <div
-                key={event.id}
-                className="mx-2 flex w-full justify-between text-sm lg:text-xl"
-              >
-                <div className="text-left">
-                  {event.events_id.location.name.toUpperCase()}
-                </div>
-                {firstValidDay instanceof Date && (
-                  <div className="text-right">
-                    {weekDays[firstValidDay.getDay()]}
-                    {` / `}
-                    {firstValidDay.getDate()}
-                    {`.`}
-                    {firstValidDay.getMonth() + 1}
-                    {` / `}
-                    {event.events_id.start_time.slice(0, 5)}
-                  </div>
-                )}
+        {firstEvent != null && (
+          <div className="mx-2 flex w-full justify-between text-sm lg:text-xl">
+            <div className="text-left">
+              {firstEvent.location?.name?.toUpperCase()}
+            </div>
+            {firstDay != null && (
+              <div className="text-right">
+                {weekDays[firstDay.getDay()]}
+                {` / `}
+                {firstDay.getDate()}
+                {`.`}
+                {firstDay.getMonth() + 1}
+                {firstEvent.start_time != null &&
+                  ` / ${firstEvent.start_time.slice(0, 5)}`}
               </div>
-            ))
-          : null}
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

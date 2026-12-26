@@ -1,5 +1,3 @@
-import React from "react";
-
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { fetchData } from "@/lib/api";
 import { CURRENT_EDITION } from "@/lib/edition";
@@ -8,15 +6,21 @@ import type { DayProps } from "@/lib/types";
 import { ScheduleClient } from "./schedule-client";
 
 const getDateTimestamp = (date: DayProps["date"]): number => {
+  if (date == null) {
+    return Infinity;
+  }
   const timestamp = new Date(date).getTime();
-  return Number.isNaN(timestamp) ? Number.POSITIVE_INFINITY : timestamp;
+  return Number.isNaN(timestamp) ? Infinity : timestamp;
 };
 
-const getTimeInMinutes = (time: string): number => {
+const getTimeInMinutes = (time: string | null): number => {
+  if (time == null) {
+    return Infinity;
+  }
   const [hours, minutes] = time.split(":").map(Number);
 
   if (Number.isNaN(hours) || Number.isNaN(minutes)) {
-    return Number.POSITIVE_INFINITY;
+    return Infinity;
   }
 
   return hours * 60 + minutes;
@@ -34,7 +38,7 @@ const sortDaysAndEvents = (days: DayProps[]): DayProps[] =>
     .toSorted((a, b) => getDateTimestamp(a.date) - getDateTimestamp(b.date));
 
 export async function Schedule() {
-  let days = null;
+  let days: DayProps[];
   try {
     const response = await fetchData<{ data: DayProps[] }>(
       `items/days?fields=*,events.*,events.location.*,events.artists.*,events.artists.artists_id.*&filter[edition][_contains]=${CURRENT_EDITION}`,

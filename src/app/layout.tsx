@@ -1,5 +1,3 @@
-import { setDefaultOptions } from "date-fns";
-import { pl } from "date-fns/locale";
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import { headers } from "next/headers";
@@ -14,8 +12,6 @@ import { BugReportProvider } from "@/hooks/use-bug-report";
 import { QueryProvider } from "@/lib/query-client";
 
 import "./globals.css";
-
-setDefaultOptions({ locale: pl });
 
 const WEBSITE_URL =
   process.env.NODE_ENV === "development"

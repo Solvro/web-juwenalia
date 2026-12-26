@@ -9,7 +9,7 @@ export function OpenBugReportFormButton() {
   return (
     <Button
       variant="link"
-      className="!-mx-2 !px-2 font-light"
+      className="-mx-2! px-2! font-light"
       onClick={openDialog}
       normalCase
     >

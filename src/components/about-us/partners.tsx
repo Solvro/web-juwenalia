@@ -23,7 +23,7 @@ export function PartnersList({
   const section = selectedIndex === 0 ? mainPartners : mediaPartners;
   return (
     <div className="relative">
-      <LeafComponent className="absolute left-[-20px] top-[-155px] -z-10 sm:top-[-150px] md:left-[-30px] md:top-[-180px] lg:left-[-50px] lg:top-[-215px] xl:left-[-70px] xl:top-[-240px]">
+      <LeafComponent className="absolute top-[-155px] left-[-20px] -z-10 sm:top-[-150px] md:top-[-180px] md:left-[-30px] lg:top-[-215px] lg:left-[-50px] xl:top-[-240px] xl:left-[-70px]">
         <Image
           src="/bushes/land.svg"
           alt="About Us"
@@ -33,7 +33,7 @@ export function PartnersList({
         />
       </LeafComponent>
 
-      <LeafComponent className="absolute right-[-30px] top-0 max-md:hidden lg:right-[-50px] xl:right-[-65px]">
+      <LeafComponent className="absolute top-0 right-[-30px] max-md:hidden lg:right-[-50px] xl:right-[-65px]">
         <Image
           src="/bushes/wind-1.svg"
           alt="About Us"

@@ -22,8 +22,9 @@ function getColSpan(faq: Faq, sibling: Faq | null): ClassValue {
   if (sibling == null) {
     return null;
   }
-  const textProportion =
-    faq.answer.length / (faq.answer.length + sibling.answer.length);
+  const answerLength = faq.answer?.length ?? 0;
+  const siblingLength = sibling.answer?.length ?? 0;
+  const textProportion = answerLength / (answerLength + siblingLength);
   const columns = Math.round(textProportion * 12);
   if (Number.isNaN(columns) || columns < 1 || columns > 11) {
     console.warn("Unexpected column count", columns);
@@ -65,7 +66,7 @@ function CardFace({
   return (
     <div
       className={cn(
-        "col-start-1 row-start-1 h-full w-full overflow-hidden px-1 py-5 text-start [backface-visibility:hidden] sm:py-3 md:py-5 lg:py-9",
+        "col-start-1 row-start-1 h-full w-full overflow-hidden px-1 py-5 text-start backface-hidden sm:py-3 md:py-5 lg:py-9",
         className,
       )}
     >
@@ -107,12 +108,12 @@ export function FrequentlyAskedQuestion({
       type="button"
       onClick={toggleFlipped}
       className={cn(
-        "relative grid cursor-pointer rounded-2xl text-start text-primary-foreground transition-transform duration-300 [transform-style:preserve-3d] focus-visible:outline-2 focus-visible:outline-white sm:rounded-3xl",
+        "text-primary-foreground relative grid cursor-pointer rounded-2xl text-start transition-transform duration-300 transform-3d focus-visible:outline-2 focus-visible:outline-white sm:rounded-3xl",
         "before:absolute before:-inset-1.5 before:-z-10 before:rounded-[1.25rem] before:opacity-0 before:content-[''] focus-visible:before:opacity-100 sm:before:rounded-[1.75rem]",
         style,
         getColSpan(faq, sibling),
         {
-          "[transform:rotateY(180deg)]": flipped,
+          "transform-[rotateY(180deg)]": flipped,
           "sm:row-span-2": index === 0,
           "col-span-12": index === faqs.length - 1,
         },
@@ -135,7 +136,7 @@ export function FrequentlyAskedQuestion({
           {faq.question}
         </p>
       </CardFace>
-      <CardFace className="[transform:rotateY(180deg)]" visible={flipped}>
+      <CardFace className="transform-[rotateY(180deg)]" visible={flipped}>
         <p className="whitespace-pre-wrap sm:text-base md:text-xl">
           {faq.answer}
         </p>

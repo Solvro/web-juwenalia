@@ -40,8 +40,8 @@ export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const currentPath = usePathname();
 
-  const changeLogoState = (open: boolean) => {
-    setIsMenuOpen(open);
+  const changeLogoState = (isOpen: boolean) => {
+    setIsMenuOpen(isOpen);
   };
 
   return (
@@ -70,7 +70,7 @@ export function Navbar() {
         />
       </Link>
       <div className="hidden items-center gap-4 lg:flex lg:gap-10 xl:gap-12">
-        <div className="items-center font-normal leading-none sm:flex sm:flex-row sm:gap-4 sm:text-sm md:gap-6 md:text-base lg:gap-7 xl:gap-8 xl:text-lg">
+        <div className="items-center font-normal sm:flex sm:flex-row sm:gap-4 sm:text-sm md:gap-6 md:text-base lg:gap-7 xl:gap-8 xl:text-lg">
           {NAV_LINKS.map(({ name, url, label }, index) => (
             <ForLinks link={url} label={label} key={`key${index.toString()}`}>
               {name}

@@ -16,12 +16,12 @@ function shuffleArray<T>(array: T[]): T[] {
     .map(({ item }) => item);
 }
 
-/** Splits an array into two arrays by applying the predicate to each item. */
-export function partitionArray<T>(array: T[], predicate: (item: T) => boolean) {
+/** Splits an array into two arrays by testing each item. */
+export function partitionArray<T>(array: T[], isMatch: (item: T) => boolean) {
   const truthy: T[] = [];
   const falsy: T[] = [];
   for (const item of array) {
-    (predicate(item) ? truthy : falsy).push(item);
+    (isMatch(item) ? truthy : falsy).push(item);
   }
   return [truthy, falsy];
 }
@@ -40,7 +40,7 @@ async function ArtistList() {
 
   const [popularArtists, unpopularArtists] = partitionArray(
     rawArtists,
-    (artist) => artist.isPopular,
+    (artist) => artist.isPopular === true,
   );
 
   const shuffledPopularArtists = shuffleArray(popularArtists);

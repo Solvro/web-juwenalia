@@ -34,7 +34,7 @@ export async function fetchData<T>(
   } catch (error) {
     console.warn("Could not parse the response body as JSON", error);
   }
-  if (!response.ok || body == null) {
+  if (body == null || !response.ok) {
     console.error("Response body:", JSON.stringify(body, null, 2));
     throw new FetchError(response.statusText);
   }

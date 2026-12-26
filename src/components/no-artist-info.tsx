@@ -18,7 +18,7 @@ function GradientText({
   return (
     <>
       <span
-        className={`text-balance bg-gradient-main bg-clip-text font-extrabold text-transparent ${className}`}
+        className={`bg-gradient-main bg-clip-text font-extrabold text-balance text-transparent ${className}`}
       >
         {text}
       </span>
@@ -44,7 +44,7 @@ function NoArtistInfo({ errorMessage }: NoDataInfoProps) {
           className="text-4xl md:text-6xl lg:text-[90px]"
         />
       </h3>
-      <p className="mb-2 mt-8 max-w-[250px] text-center sm:w-90 md:max-w-[400px]">
+      <p className="mt-8 mb-2 max-w-[250px] text-center sm:w-90 md:max-w-[400px]">
         {errorMessage}
       </p>
       <Button onClick={handleReload}>odśwież</Button>

@@ -11,17 +11,19 @@ import { cn } from "@/lib/utils";
 import { Button } from "../button";
 
 export function PostPreview({ post }: { post: NewsPost }) {
-  const date = format(post.date_updated ?? post.date_created, "dd MMMM yyyy", {
-    locale: pl,
-  });
+  const publishedAt = post.date_updated ?? post.date_created;
+  const date =
+    publishedAt == null
+      ? null
+      : format(publishedAt, "dd MMMM yyyy", { locale: pl });
   const [showDetails, setShowDetails] = useState(false);
   const contentRef = useRef<HTMLParagraphElement>(null);
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
-    if (contentRef.current !== null && isMounted) {
-      contentRef.current.innerHTML = post.content;
+    if (isMounted && contentRef.current !== null) {
+      contentRef.current.innerHTML = post.content ?? "";
     }
   }, [post.content, isMounted]);
 
@@ -37,9 +39,9 @@ export function PostPreview({ post }: { post: NewsPost }) {
         <div className="flex flex-col items-start gap-3">
           <div
             className={cn(
-              "ease-&lsqb;cubic-bezier(0.85,0,0.15,1)&rsqb; invisible grid grid-rows-animate-height-closed opacity-0 transition-all",
+              "ease-&lsqb;cubic-bezier(0.85,0,0.15,1)&rsqb; grid-rows-animate-height-closed invisible grid opacity-0 transition-all",
               {
-                "visible grid-rows-animate-height-open opacity-100":
+                "grid-rows-animate-height-open visible opacity-100":
                   showDetails,
               },
             )}

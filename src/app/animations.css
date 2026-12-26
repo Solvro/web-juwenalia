@@ -5,7 +5,7 @@
     content: "";
     position: absolute;
     bottom: -0.1rem;
-    @apply left-0 h-[1px] w-full rounded-full bg-foreground;
+    @apply bg-foreground left-0 h-px w-full rounded-full;
     transition:
       200ms transform,
       0ms transform-origin ease-in;

@@ -1,10 +1,8 @@
-import Link from "next/link";
-
 import { fetchData } from "@/lib/api";
 import { hasEdition } from "@/lib/edition";
 import type { Faq } from "@/lib/types";
 
-import { Button } from "../button";
+import { LinkButton } from "../link-button";
 import { PaddingWrapper } from "../padding-wrapper";
 import { FrequentlyAskedQuestion } from "./faq-card";
 
@@ -27,9 +25,9 @@ export async function FrequentlyAskedQuestions() {
 
   return (
     <PaddingWrapper>
-      <div className="mb-14 mt-24 box-border grid grid-cols-12 justify-between gap-2 sm:gap-4 md:gap-6">
-        <div className="col-span-12 mb-8 flex h-full w-full font-[900] sm:col-span-6 sm:mb-0">
-          <h2 className="text-balance text-3xl sm:w-min sm:text-6xl md:text-7xl lg:text-8xl">
+      <div className="mt-24 mb-14 box-border grid grid-cols-12 justify-between gap-2 sm:gap-4 md:gap-6">
+        <div className="col-span-12 mb-8 flex h-full w-full font-black sm:col-span-6 sm:mb-0">
+          <h2 className="text-3xl text-balance sm:w-min sm:text-6xl md:text-7xl lg:text-8xl">
             Częste Pytania
           </h2>
         </div>
@@ -41,14 +39,13 @@ export async function FrequentlyAskedQuestions() {
           />
         ))}
       </div>
-      <Button
-        as={Link}
+      <LinkButton
         href="/faq"
         variant="secondary"
-        className="ml-4 mr-20 w-full max-w-[225px]"
+        className="mr-20 ml-4 w-full max-w-[225px]"
       >
         zobacz więcej
-      </Button>
+      </LinkButton>
     </PaddingWrapper>
   );
 }
