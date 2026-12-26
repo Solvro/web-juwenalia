@@ -40,7 +40,7 @@ async function ArtistList() {
 
   const [popularArtists, unpopularArtists] = partitionArray(
     rawArtists,
-    (artist) => artist.isPopular,
+    (artist) => artist.isPopular === true,
   );
 
   const shuffledPopularArtists = shuffleArray(popularArtists);

@@ -54,7 +54,7 @@ export async function AboutUs() {
     console.error("Error fetching organisations:", error);
     return null;
   }
-  const groups: Record<Organisation["role"], Organisation[]> = {
+  const groups: Record<NonNullable<Organisation["role"]>, Organisation[]> = {
     [ORGANISATION_ROLES.UNIVERSITY]: [],
     [ORGANISATION_ROLES.STUDENT_ORGANISATION]: [],
     [ORGANISATION_ROLES.MAIN_PARTNER]: [],
@@ -64,7 +64,9 @@ export async function AboutUs() {
     [ORGANISATION_ROLES.PATRON]: [],
   };
   for (const organisation of organisations) {
-    groups[organisation.role].push(organisation);
+    if (organisation.role != null) {
+      groups[organisation.role].push(organisation);
+    }
   }
 
   return (
