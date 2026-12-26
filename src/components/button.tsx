@@ -3,13 +3,13 @@
 import { Slot } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
 import type { VariantProps } from "class-variance-authority";
-import { ArrowRight } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "relative overflow-hidden inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border text-[14px] md:text-[16px] font-semibold ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "relative overflow-hidden inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border text-[14px] md:text-[16px] font-semibold ring-offset-background transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -19,18 +19,18 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         ghost: "border-0 bg-slate-500/0 transition-colors",
-        link: "border-0 !py-1 !px-2",
+        link: "border-0 py-1! px-2!",
         levelSelected: "bg-gradient-main w-[90%] mx-auto border-0 rounded-2xl",
         levelUnselected: "border-2 border-grey-300 w-[90%] mx-auto rounded-2xl",
       },
       variantColor: {
         default: "border-black",
         black: "border-black",
-        white: "!border-white",
+        white: "border-white!",
       },
       size: {
         default: "px-6 py-3 md:px-8 md:py-3",
-        sm: "px-5 py-1 !text-[14px]",
+        sm: "px-5 py-1 text-[14px]!",
         lg: "px-12 py-5",
         icon: "h-12 w-12",
       },
@@ -80,9 +80,9 @@ function ButtonInner<T extends React.ElementType = "button">(
           variantColor,
         }),
         "group pointer-events-auto inline-flex w-fit before:pointer-events-auto before:absolute before:bg-transparent before:content-['']",
-        "isolate before:left-1/2 before:top-full before:z-[-1] before:h-[200%] before:w-[110%] before:-translate-x-1/2 before:rounded-[50%]",
+        "isolate before:top-full before:left-1/2 before:z-[-1] before:h-[200%] before:w-[110%] before:-translate-x-1/2 before:rounded-[50%]",
         "before:transition-all before:duration-200 before:[transition-timing-function:cubic-bezier(.23,1,.32,1)] hover:before:-top-1/2",
-        "z-2 before:pointer-events-none hover:before:origin-top hover:before:ease-in",
+        "before:pointer-events-none hover:before:origin-top hover:before:ease-in",
         {
           "before:bg-white":
             ["default", "secondary"].includes(variant ?? "") &&
@@ -91,7 +91,7 @@ function ButtonInner<T extends React.ElementType = "button">(
           "before:bg-black":
             ["default", "secondary"].includes(variant ?? "") &&
             ["black"].includes(variantColor ?? ""),
-          "pointer-events-none bg-foreground/20 opacity-50": disabled,
+          "bg-foreground/20 pointer-events-none opacity-50": disabled,
         },
       )}
       ref={ref}
@@ -136,8 +136,8 @@ function ButtonInner<T extends React.ElementType = "button">(
                 },
               )}
             />
-            <div className="absolute grid h-full w-full rotate-[30deg] scale-0 place-items-center rounded-full bg-black transition-transform duration-150 ease-out group-hover:animate-reveal-arrow group-hover:ease-in">
-              <ArrowRight className="!size-5 text-white md:!size-6" />
+            <div className="group-hover:animate-reveal-arrow absolute grid h-full w-full scale-0 rotate-30 place-items-center rounded-full bg-black transition-transform duration-150 ease-out group-hover:ease-in">
+              <ArrowRightIcon className="size-5! text-white md:size-6!" />
             </div>
           </div>
         )}

@@ -6,10 +6,10 @@ import {
   endOfMinute,
   intervalToDuration,
 } from "date-fns";
-import { AnimatePresence, motion } from "framer-motion";
-import type { Variants } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
+import type { Variants } from "motion/react";
 import Image from "next/image";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
 import BgImage from "@/../public/images/background_homepage.webp";
@@ -100,8 +100,8 @@ function Countdown() {
   };
 
   return (
-    <div className="relative z-[1] min-h-[90vh] w-full rounded-b-[40px] before:absolute before:inset-0 before:rounded-b-[40px] before:bg-gradient-to-b before:from-black/40 before:to-black/30 sm:min-h-[90vh] sm:w-full sm:rounded-b-[60px] sm:before:sm:rounded-b-[60px] lg:min-h-[90vh] xl:min-h-[95vh]">
-      <div className="absolute inset-0 -z-[1]">
+    <div className="relative z-1 min-h-[90vh] w-full rounded-b-[40px] before:absolute before:inset-0 before:rounded-b-[40px] before:bg-linear-to-b before:from-black/40 before:to-black/30 sm:min-h-[90vh] sm:w-full sm:rounded-b-[60px] sm:before:rounded-b-[60px] lg:min-h-[90vh] xl:min-h-[95vh]">
+      <div className="absolute inset-0 z-[-1]">
         <Image
           src={BgImage}
           alt="Zdjęcie w tle"
@@ -112,7 +112,7 @@ function Countdown() {
           blurDataURL={HERO_BG_BLUR_HASH}
         />
       </div>
-      <div className="absolute left-5 top-16 mt-16 text-[8vh] font-extrabold leading-[7vh] text-white sm:left-1/2 sm:top-1/2 sm:mt-10 sm:-translate-x-1/2 sm:-translate-y-[50%] sm:transform sm:text-[76px] sm:leading-[80px] lg:text-[112px] lg:leading-[96px] xl:text-[156px] xl:leading-[110px]">
+      <div className="absolute top-16 left-5 mt-16 text-[8vh] leading-[7vh] font-extrabold text-white sm:top-1/2 sm:left-1/2 sm:mt-10 sm:-translate-x-1/2 sm:translate-y-[-50%] sm:transform sm:text-[76px] sm:leading-[80px] lg:text-[112px] lg:leading-[96px] xl:text-[156px] xl:leading-[110px]">
         <PaddingWrapper>
           {isBeforeEvent ? (
             <div className="flex w-full flex-col justify-start sm:flex-row sm:items-center sm:gap-3 md:gap-5">
@@ -144,8 +144,8 @@ function Countdown() {
           )}
         </PaddingWrapper>
       </div>
-      <div className="absolute bottom-16 w-full pl-10 pt-8 text-left text-white sm:bottom-20 sm:p-0 sm:text-center">
-        <h1 className="flex flex-col py-[1vh] text-left text-lg font-normal leading-tight sm:max-w-full sm:py-[3vh] sm:text-center sm:text-2xl lg:text-3xl xl:text-4xl">
+      <div className="absolute bottom-16 w-full pt-8 pl-10 text-left text-white sm:bottom-20 sm:p-0 sm:text-center">
+        <h1 className="flex flex-col py-[1vh] text-left text-lg leading-tight font-normal sm:max-w-full sm:py-[3vh] sm:text-center sm:text-2xl sm:leading-8 lg:text-3xl lg:leading-9 xl:text-4xl xl:leading-10">
           Juwenalia #WrocławRazem
           <span className="font-black">już 20 i 21 maja</span>
         </h1>

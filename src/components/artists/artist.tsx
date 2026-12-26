@@ -77,7 +77,7 @@ export function Artist({
         >
           {/* Front side */}
           <div
-            className="backface-hidden absolute inset-0 h-full w-full lg:h-[95%]"
+            className="absolute inset-0 h-full w-full backface-hidden lg:h-[95%]"
             style={{ backfaceVisibility: "hidden", transform: "rotateY(0deg)" }}
           >
             <Image
@@ -134,7 +134,7 @@ export function Artist({
               rel="noopener noreferrer"
             >
               <Image
-                className="rounded-xl bg-gradient-to-bl p-1 hover:from-fuchsia-500 hover:to-amber-400 active:from-fuchsia-700 active:to-amber-600"
+                className="rounded-xl bg-linear-to-bl p-1 hover:from-fuchsia-500 hover:to-amber-400 active:from-fuchsia-700 active:to-amber-600"
                 src={`/buttons/ig.svg`}
                 alt="Link do Instagrama artysty."
                 width="43"

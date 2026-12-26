@@ -52,7 +52,7 @@ export function LetterSearch({
   }
 
   const currentFoundLetterIndexes = cookies.foundLetters?.[phrase.uuid] ?? [];
-  const foundLetter = currentFoundLetterIndexes.includes(currentIndex);
+  const isFoundLetter = currentFoundLetterIndexes.includes(currentIndex);
 
   const wordObscured = Array.from({ length: phrase.word.length }, (_, index) =>
     [...currentFoundLetterIndexes, currentIndex].includes(index)
@@ -79,11 +79,11 @@ export function LetterSearch({
 
   return (
     <Dialog>
-      {!foundLetter && (
+      {!isFoundLetter && (
         <DialogTrigger asChild>
           <button
             onClick={handleClick}
-            className="absolute z-[1000] bg-gradient-main bg-clip-text p-2 text-xl font-medium text-transparent"
+            className="bg-gradient-main absolute z-1000 bg-clip-text p-2 text-xl font-medium text-transparent"
             style={{
               ...verticalStyle,
               ...horizontalStyle,

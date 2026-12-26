@@ -16,17 +16,17 @@ function MapFloorsButton({ level, active, ...props }: MapFloorsButtonProps) {
         className={cn(
           "relative isolate flex h-full min-h-[80px] w-full rounded-lg bg-white p-3 px-5",
           {
-            "bg-white before:absolute before:inset-0 before:z-[-1] before:bg-gradient-main before:opacity-20 before:transition-colors before:duration-200 before:content-['']":
+            "before:bg-gradient-main bg-white before:absolute before:inset-0 before:z-[-1] before:opacity-20 before:transition-colors before:duration-200 before:content-['']":
               active,
           },
         )}
       >
         <div className="grid h-full w-full grid-cols-7 items-center gap-5 md:grid-cols-12 md:gap-3">
-          <div className="relative flex aspect-square h-full w-full min-w-[30px] max-w-[30px] items-center justify-end md:col-span-2">
+          <div className="relative flex aspect-square h-full w-full max-w-[30px] min-w-[30px] items-center justify-end md:col-span-2">
             {level.icon}
           </div>
           <div className="col-span-6 flex w-full md:col-span-10">
-            <span className="text-left text-[.95em] text-muted-foreground md:text-sm">
+            <span className="text-muted-foreground text-left text-[.95em] md:text-sm">
               {level.description}
             </span>
           </div>

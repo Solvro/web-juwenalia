@@ -24,10 +24,10 @@ interface Props {
 }
 
 const DynamicInteractiveMap = dynamic(
-  async () =>
-    import("@/components/map/interactive-map").then(
-      (module_) => module_.InteractiveMap,
-    ),
+  async () => {
+    const { InteractiveMap } = await import("@/components/map/interactive-map");
+    return InteractiveMap;
+  },
   { ssr: false },
 );
 
@@ -52,13 +52,13 @@ export function Map({ dynamicMapLocations }: Props) {
       <Image
         src={Fire2 as StaticImageData}
         alt="ilustracja ogień"
-        className="pointer-events-none absolute -right-6 -top-4 w-[70px] -rotate-45 select-none sm:w-[100px] md:w-[80px] xl:w-[140px]"
+        className="pointer-events-none absolute -top-4 -right-6 w-[70px] -rotate-45 select-none sm:w-[100px] md:w-[80px] xl:w-[140px]"
       />
 
       <Image
         src={Bush as StaticImageData}
         alt="ilustracja krzak"
-        className="pointer-events-none absolute -left-8 top-72 z-10 w-[90px] rotate-90 select-none sm:-left-12 sm:top-64 sm:w-[110px] md:w-[120px] xl:w-[140px]"
+        className="pointer-events-none absolute top-72 -left-8 z-10 w-[90px] rotate-90 select-none sm:top-64 sm:-left-12 sm:w-[110px] md:w-[120px] xl:w-[140px]"
       />
       <PaddingWrapper className="relative">
         <div className="flex w-full flex-col">
@@ -86,7 +86,7 @@ export function Map({ dynamicMapLocations }: Props) {
       <Image
         src={Mountain as StaticImageData}
         alt="ilustracja góra"
-        className="pointer-events-none absolute -bottom-32 right-0 w-[200px] select-none sm:w-[300px] xl:w-[350px]"
+        className="pointer-events-none absolute right-0 -bottom-32 w-[200px] select-none sm:w-[300px] xl:w-[350px]"
       />
 
       <Image

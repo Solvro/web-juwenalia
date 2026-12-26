@@ -1,8 +1,8 @@
-import { z } from "zod";
+import * as z from "zod";
 
 import { conjugateNumeric } from "./polish";
 
-const customErrorMap: z.core.$ZodErrorMap = (issue) => {
+export const feedbackFormErrorMap: z.core.$ZodErrorMap = (issue) => {
   // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check
   switch (issue.code) {
     case "invalid_type": {
@@ -19,8 +19,6 @@ const customErrorMap: z.core.$ZodErrorMap = (issue) => {
     }
   }
 };
-
-z.config({ customError: customErrorMap });
 
 export const feedbackFormSchema = z.object({
   email: z.email({ error: "Podany adres email nie jest poprawny." }),

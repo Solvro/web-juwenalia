@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
-import React, { useState } from "react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import { useState } from "react";
 import type { ReactNode } from "react";
 
 interface AnimatedSidebarProps {
@@ -14,7 +14,7 @@ export function AnimatedSidebar({ children }: AnimatedSidebarProps) {
   const [lastScrollY, setLastScrollY] = useState(0);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    if (latest - lastScrollY > 0 && latest > 150) {
+    if (latest > lastScrollY && latest > 150) {
       setIsVisible(false);
     } else {
       setIsVisible(true);
