@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useState } from "react";
@@ -30,7 +30,7 @@ function CarouselArrow({
   return (
     <button
       className={cn(
-        "absolute -bottom-[50px] z-10 scale-125 transition-opacity duration-300",
+        "absolute bottom-[-50px] z-10 scale-125 transition-opacity duration-300",
         {
           "right-1 sm:right-1/4 md:right-1/3": right,
           "left-1 sm:left-1/4 md:left-1/3": left,
@@ -38,7 +38,7 @@ function CarouselArrow({
       )}
       onClick={onClick}
     >
-      {left ? <ArrowLeft /> : <ArrowRight />}
+      {left ? <ArrowLeftIcon /> : <ArrowRightIcon />}
     </button>
   );
 }
@@ -130,7 +130,7 @@ export function Carousel({ artists }: { artists: ArtistProps[] }) {
             as={Link}
             href="/artists"
             variant="secondary"
-            className="ml-4 mr-20 w-full max-w-[225px]"
+            className="mr-20 ml-4 w-full max-w-[225px]"
           >
             zobacz więcej
           </Button>

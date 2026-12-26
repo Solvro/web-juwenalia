@@ -11,15 +11,15 @@ export function conjugateNumeric(
   suffixA: string,
   suffixB: string,
 ) {
-  const countString = count.toString();
   if (count === 1) {
-    return `${countString} ${base}${suffixSingular}`;
+    return `1 ${base}${suffixSingular}`;
   }
-  const remainder = count % 10;
+  const countString = count.toString();
   if (count >= 12 && count <= 14) {
     // Exception for numbers 12, 13 and 14, which are conjugated differently
     return `${countString} ${base}${suffixB}`;
   }
-  const useSuffixB = remainder <= 1 || remainder >= 5;
-  return `${countString} ${base}${useSuffixB ? suffixB : suffixA}`;
+  const remainder = count % 10;
+  const isGenitivePlural = remainder <= 1 || remainder >= 5;
+  return `${countString} ${base}${isGenitivePlural ? suffixB : suffixA}`;
 }

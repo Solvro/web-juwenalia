@@ -12,8 +12,8 @@ interface Props {
 
 function ScheduleClient({ daysList }: Props) {
   return (
-    <div className="relative mb-4 mt-[-60px] flex justify-start overflow-hidden bg-primary pb-24 pt-24 md:justify-evenly">
-      <LeafComponent className="absolute left-0 top-5 z-0 lg:top-0">
+    <div className="bg-primary relative mt-[-60px] mb-4 flex justify-start overflow-hidden pt-24 pb-24 md:justify-evenly">
+      <LeafComponent className="absolute top-5 left-0 z-0 lg:top-0">
         <Image
           className="w-[150px] md:w-[200px] lg:w-[300px] xl:w-[350px]"
           src="/schedule-waves/wave-2.svg"
@@ -23,7 +23,7 @@ function ScheduleClient({ daysList }: Props) {
         />
       </LeafComponent>
 
-      <LeafComponent className="top-100 absolute right-0 z-0 block">
+      <LeafComponent className="absolute right-0 z-0 block">
         <Image
           src="/schedule-waves/wave-1.svg"
           className="w-[100px] sm:w-[120px] md:w-[140px] lg:w-[160px] xl:w-[200px]"
@@ -43,7 +43,7 @@ function ScheduleClient({ daysList }: Props) {
         />
       </LeafComponent>
 
-      <LeafComponent className="absolute bottom-0 right-0 z-0">
+      <LeafComponent className="absolute right-0 bottom-0 z-0">
         <Image
           src="/schedule-waves/wave-4.svg"
           className="w-[180px] md:w-[180px] lg:w-[200px] xl:w-[240px]"

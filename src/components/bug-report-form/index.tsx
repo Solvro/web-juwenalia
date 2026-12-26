@@ -3,7 +3,7 @@
 /*  eslint jsx-a11y/no-noninteractive-element-interactions: off */
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { ArrowRight, Bug, Check, Loader } from "lucide-react";
+import { ArrowRightIcon, BugIcon, CheckIcon } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -24,12 +24,13 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { FEEDBACK_FORM_URL, MUTATION_KEYS } from "@/config/api";
 import { useBugReport } from "@/hooks/use-bug-report";
 import { FetchError, fetchData } from "@/lib/api";
 import type { FeedbackFormSchema } from "@/lib/schemas";
-import { feedbackFormSchema } from "@/lib/schemas";
+import { feedbackFormErrorMap, feedbackFormSchema } from "@/lib/schemas";
 
 export function BugReportForm() {
   const { isDialogOpen, setIsDialogOpen } = useBugReport();
@@ -50,8 +51,21 @@ export function BugReportForm() {
       });
     },
   });
+  async function sendFeedback(values: FeedbackFormSchema) {
+    try {
+      return await mutateAsync(values);
+    } catch (error) {
+      if (error instanceof FetchError) {
+        return null;
+      }
+      throw error;
+    }
+  }
+
   const form = useForm<FeedbackFormSchema>({
-    resolver: zodResolver(feedbackFormSchema),
+    resolver: zodResolver(feedbackFormSchema, {
+      error: feedbackFormErrorMap,
+    }),
     defaultValues: {
       email: "",
       title: "",
@@ -71,11 +85,11 @@ export function BugReportForm() {
         </DialogHeader>
         {isSuccess ? (
           <div className="grid place-items-center gap-1 py-4">
-            <Check className="size-56 text-green-500" />
+            <CheckIcon className="size-56 text-green-500" />
             <h1 className="mt-4 text-center text-lg font-semibold">
               Przyjęliśmy Twoje zgłoszenie
             </h1>
-            <p className="text-balance text-center text-sm">
+            <p className="text-center text-sm text-balance">
               Odpowiemy na nie tak szybko, jak tylko będziemy mogli.
             </p>
             <Button
@@ -87,7 +101,7 @@ export function BugReportForm() {
               }}
             >
               <div className="flex items-center gap-2">
-                <ArrowRight />
+                <ArrowRightIcon />
                 Zgłaszaj dalej
               </div>
             </Button>
@@ -96,25 +110,14 @@ export function BugReportForm() {
           <Form {...form}>
             <form
               onSubmit={form.handleSubmit((values) => {
-                toast.promise(
-                  mutateAsync(values).catch((error: unknown) => {
-                    if (error instanceof FetchError) {
-                      return null;
-                    }
-                    throw error;
-                  }),
-                  {
-                    loading: "Trwa wysyłanie zgłoszenia...",
-                    error: (error) => {
-                      console.error(
-                        "Error while sending feedback form:",
-                        error,
-                      );
-                      return "Nastąpił błąd podczas wysyłania zgłoszenia";
-                    },
-                    success: "Zgłoszenie wysłane pomyślnie!",
+                toast.promise(sendFeedback(values), {
+                  loading: "Trwa wysyłanie zgłoszenia...",
+                  error: (error) => {
+                    console.error("Error while sending feedback form:", error);
+                    return "Nastąpił błąd podczas wysyłania zgłoszenia";
                   },
-                );
+                  success: "Zgłoszenie wysłane pomyślnie!",
+                });
               })}
               className="grid w-full gap-4 py-4"
             >
@@ -160,11 +163,7 @@ export function BugReportForm() {
               <div className="flex w-full justify-center">
                 <Button type="submit" disabled={isPending}>
                   <div className="flex w-full items-center gap-2">
-                    {isPending ? (
-                      <Loader className="size-4 animate-spin" />
-                    ) : (
-                      <Bug className="size-4" />
-                    )}
+                    {isPending ? <Spinner /> : <BugIcon className="size-4" />}
                     Prześlij zgłoszenie
                   </div>
                 </Button>

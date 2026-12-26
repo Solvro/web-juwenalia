@@ -4,7 +4,7 @@ import type { SearchPhrase } from "@/lib/types";
 import { LetterSearch } from "./letter";
 
 export async function PhraseSearch() {
-  let phrases: SearchPhrase[] = [];
+  let phrases: SearchPhrase[];
   try {
     ({ data: phrases } = await fetchData<{ data: SearchPhrase[] }>(
       "items/phrases",

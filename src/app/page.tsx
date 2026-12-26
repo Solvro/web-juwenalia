@@ -32,7 +32,7 @@ export default function Home() {
           src="/bushes/fire-4.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-[-145px] right-0 w-[100px] select-none sm:w-[96px] md:bottom-[-149px] md:w-[122px] lg:bottom-[-153px] lg:w-[148px] xl:bottom-[-155px] xl:w-[164px]"
+          className="pointer-events-none absolute right-0 bottom-[-145px] w-[100px] select-none sm:w-[96px] md:bottom-[-149px] md:w-[122px] lg:bottom-[-153px] lg:w-[148px] xl:bottom-[-155px] xl:w-[164px]"
           width={164}
           height={164}
         />

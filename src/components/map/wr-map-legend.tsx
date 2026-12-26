@@ -1,4 +1,4 @@
-import { MapPin } from "lucide-react";
+import { MapPinIcon } from "lucide-react";
 
 import type { WrItemPoint, WrItemPolyline } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -24,8 +24,8 @@ export function WrMapLegend({ items, className }: LegendProps) {
       >
         {mapPoints.map((mapPoint) => (
           <div key={mapPoint.name} className="flex items-center">
-            <MapPin className="mr-2 h-8 w-8" color={mapPoint.color} />
-            <p className="line-clamp-2 w-[75%] overflow-hidden text-ellipsis text-wrap text-[3vw] sm:text-base">
+            <MapPinIcon className="mr-2 h-8 w-8" color={mapPoint.color} />
+            <p className="line-clamp-2 w-[75%] overflow-hidden text-[3vw] text-wrap text-ellipsis sm:text-base">
               {mapPoint.name}
             </p>
           </div>
@@ -44,7 +44,7 @@ export function WrMapLegend({ items, className }: LegendProps) {
               className="mr-2 h-4 w-4 rounded-full"
               style={{ backgroundColor: mapPolyline.color }}
             />
-            <p className="line-clamp-2 w-[75%] overflow-hidden text-ellipsis text-wrap text-[3vw] sm:text-base">
+            <p className="line-clamp-2 w-[75%] overflow-hidden text-[3vw] text-wrap text-ellipsis sm:text-base">
               {mapPolyline.name}
             </p>
           </div>

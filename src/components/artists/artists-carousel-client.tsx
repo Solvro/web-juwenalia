@@ -10,7 +10,7 @@ import { LeafComponent } from "../leaf-component";
 function ArtistsCarouselClient({ artists }: { artists: ArtistProps[] }) {
   return (
     <section className="relative pb-16">
-      <LeafComponent className="absolute -right-8 top-0 z-20 md:-right-6">
+      <LeafComponent className="absolute top-0 -right-8 z-20 md:-right-6">
         <Image
           src="/bushes/bush-1.svg"
           alt=""

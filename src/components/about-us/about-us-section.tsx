@@ -43,7 +43,7 @@ export function AboutUsSection({
 }
 
 export async function AboutUs() {
-  let organisations: Organisation[] = [];
+  let organisations: Organisation[];
 
   try {
     const responseOrganisations = await fetchData<{ data: Organisation[] }>(

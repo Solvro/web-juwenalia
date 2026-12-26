@@ -25,7 +25,7 @@ export function QuestionContent({
       <AccordionTrigger className="py-5 text-left text-xl font-bold hover:no-underline sm:text-2xl sm:font-semibold lg:text-3xl xl:text-4xl [&>svg]:h-8 [&>svg]:w-8">
         <div className="relative">{faq.question}</div>
       </AccordionTrigger>
-      <AccordionContent className="text-sm font-medium text-muted-foreground sm:text-base lg:text-lg xl:text-xl">
+      <AccordionContent className="text-muted-foreground text-sm font-medium sm:text-base lg:text-lg xl:text-xl">
         {faq.answer}
       </AccordionContent>
     </AccordionItem>

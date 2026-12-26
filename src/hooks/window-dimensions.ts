@@ -1,4 +1,3 @@
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export function useWindowDimensions() {
@@ -6,27 +5,20 @@ export function useWindowDimensions() {
     width: 0,
     height: 0,
   });
-  const pathname = usePathname();
-
-  function handleResize() {
-    const dimensions = {
-      width: document.body.offsetWidth,
-      height: document.body.offsetHeight,
-    };
-    setWindowDimensions(dimensions);
-  }
 
   useEffect(() => {
-    handleResize();
-    window.addEventListener("resize", handleResize);
+    // Fires once on start, and again when the page content changes its size.
+    const observer = new ResizeObserver(() => {
+      setWindowDimensions({
+        width: document.body.offsetWidth,
+        height: document.body.offsetHeight,
+      });
+    });
+    observer.observe(document.body);
     return () => {
-      window.removeEventListener("resize", handleResize);
+      observer.disconnect();
     };
   }, []);
-
-  useEffect(() => {
-    handleResize();
-  }, [pathname]);
 
   return windowDimensions;
 }

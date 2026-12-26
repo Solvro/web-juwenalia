@@ -23,7 +23,7 @@ export function OrganisersList({
 
   return (
     <div className="relative">
-      <LeafComponent className="absolute left-0 top-[-180px] -z-10 sm:top-[-170px] md:left-[-10px] md:top-[-220px] lg:left-[-10px] lg:top-[-255px] xl:left-[-20px] xl:top-[-280px]">
+      <LeafComponent className="absolute top-[-180px] left-0 -z-10 sm:top-[-170px] md:top-[-220px] md:left-[-10px] lg:top-[-255px] lg:left-[-10px] xl:top-[-280px] xl:left-[-20px]">
         <Image
           src="/bushes/tornado-2.svg"
           alt=""
@@ -32,7 +32,7 @@ export function OrganisersList({
           height={20}
         />
       </LeafComponent>
-      <LeafComponent className="absolute left-[80px] top-[-155px] -z-10 sm:top-[-145px] md:left-[95px] md:top-[-170px] lg:left-[110px] lg:top-[-195px] xl:left-[130px] xl:top-[-220px]">
+      <LeafComponent className="absolute top-[-155px] left-[80px] -z-10 sm:top-[-145px] md:top-[-170px] md:left-[95px] lg:top-[-195px] lg:left-[110px] xl:top-[-220px] xl:left-[130px]">
         <Image
           src="/bushes/fire-1.svg"
           alt=""
@@ -42,7 +42,7 @@ export function OrganisersList({
         />
       </LeafComponent>
 
-      <LeafComponent className="absolute right-[-30px] top-[-100px] lg:right-[-50px] xl:right-[-65px]">
+      <LeafComponent className="absolute top-[-100px] right-[-30px] lg:right-[-50px] xl:right-[-65px]">
         <Image
           src="/bushes/fire-2.svg"
           alt=""

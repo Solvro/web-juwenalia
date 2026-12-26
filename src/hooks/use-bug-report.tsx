@@ -7,7 +7,7 @@ import { BugReportForm } from "@/components/bug-report-form";
 
 const BugReportContext = createContext<{
   isDialogOpen: boolean;
-  setIsDialogOpen: (open: boolean) => void;
+  setIsDialogOpen: (isOpen: boolean) => void;
   openDialog: () => void;
   closeDialog: () => void;
 } | null>(null);

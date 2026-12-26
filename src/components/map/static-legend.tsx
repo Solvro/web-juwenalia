@@ -11,7 +11,7 @@ export function StaticLegend({
   return (
     <div
       className={cn(
-        "grid w-full grid-cols-2 gap-y-2 px-5 sm:grid-cols-[repeat(3,minmax(0,1fr))] sm:px-0",
+        "grid w-full grid-cols-2 gap-y-2 px-5 sm:grid-cols-3 sm:px-0",
         className,
       )}
     >

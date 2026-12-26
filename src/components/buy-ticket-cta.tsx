@@ -1,13 +1,11 @@
-import Link from "next/link";
-
-import { Button } from "@/components/button";
+import { LinkButton } from "@/components/link-button";
 import { PaddingWrapper } from "@/components/padding-wrapper";
 
 export function BuyTicketCta() {
   return (
-    <PaddingWrapper className="my-24 grid w-full place-items-center bg-gradient-main py-16 md:my-32 md:min-h-[40svh] md:py-20 lg:my-48 lg:py-24">
+    <PaddingWrapper className="bg-gradient-main my-24 grid w-full place-items-center py-16 md:my-32 md:min-h-[40svh] md:py-20 lg:my-48 lg:py-24">
       <div className="flex h-full w-full flex-col gap-16 md:gap-16 lg:flex-row lg:justify-between lg:gap-32">
-        <h1 className="flex flex-col text-7xl/[4rem] font-black uppercase text-white md:text-8xl/[5rem]">
+        <h1 className="flex flex-col text-7xl/[4rem] font-black text-white uppercase md:text-8xl/[5rem]">
           <span>Potrze</span>
           <span>bujemy</span>
           <span>cię tam</span>
@@ -23,15 +21,14 @@ export function BuyTicketCta() {
             </p>
           </div>
 
-          <Button
-            as={Link}
+          <LinkButton
             href="/"
             variant="secondary"
             variantColor="white"
             className="w-full max-w-[225px]"
           >
             kup bilet
-          </Button>
+          </LinkButton>
         </div>
       </div>
     </PaddingWrapper>

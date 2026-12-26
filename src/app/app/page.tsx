@@ -56,16 +56,16 @@ const features = [
 export default function AppPage() {
   return (
     <div className="mt-32 md:mt-40">
-      <PaddingWrapper className="relative z-[1] grid w-full place-items-center bg-gradient-alt-1 py-16 md:py-20 lg:py-24">
-        <div className="relative z-[3] flex w-full flex-col items-center gap-10 text-center text-white lg:flex-row lg:items-center lg:justify-between lg:text-left">
+      <PaddingWrapper className="bg-gradient-alt-1 relative z-1 grid w-full place-items-center py-16 md:py-20 lg:py-24">
+        <div className="relative z-3 flex w-full flex-col items-center gap-10 text-center text-white lg:flex-row lg:items-center lg:justify-between lg:text-left">
           <div className="flex max-w-2xl flex-col gap-4">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-white/80 sm:text-base">
+            <p className="text-sm font-bold tracking-[0.2em] text-white/80 uppercase sm:text-base">
               Aplikacja
             </p>
-            <h1 className="text-balance text-5xl font-black uppercase leading-[0.95] sm:text-6xl md:text-7xl lg:text-[5rem] xl:text-[6rem]">
+            <h1 className="text-5xl leading-[0.95] font-black text-balance uppercase sm:text-6xl sm:leading-none md:text-7xl lg:text-[5rem] xl:text-[6rem]">
               Juwenalia w&nbsp;Twojej kieszeni
             </h1>
-            <p className="text-balance text-base text-white/90 sm:text-lg md:text-xl">
+            <p className="text-base text-balance text-white/90 sm:text-lg md:text-xl">
               Pobierz oficjalną aplikację Juwenaliów&nbsp;#WrocławRazem&nbsp;-
               program, mapka, gra terenowa i&nbsp;wszystko co musisz wiedzieć.
               Działa też offline.
@@ -86,7 +86,7 @@ export default function AppPage() {
                 width={196}
                 height={60}
                 unoptimized
-                priority
+                preload
               />
             </Link>
             <Link
@@ -102,7 +102,7 @@ export default function AppPage() {
                 width={210}
                 height={60}
                 unoptimized
-                priority
+                preload
               />
             </Link>
           </div>
@@ -120,11 +120,11 @@ export default function AppPage() {
               return (
                 <div
                   key={feature.title}
-                  className="flex gap-5 rounded-2xl border border-border bg-card p-6 shadow-sm transition-shadow hover:shadow-md sm:p-8"
+                  className="border-border bg-card flex gap-5 rounded-2xl border p-6 shadow-xs transition-shadow hover:shadow-md sm:p-8"
                 >
                   <div
                     aria-hidden="true"
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-alt-1 text-white"
+                    className="bg-gradient-alt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white"
                   >
                     <Icon className="h-6 w-6" />
                   </div>
@@ -132,7 +132,7 @@ export default function AppPage() {
                     <h4 className="text-lg font-extrabold sm:text-xl">
                       {feature.title}
                     </h4>
-                    <p className="text-sm text-muted-foreground sm:text-base">
+                    <p className="text-muted-foreground text-sm sm:text-base">
                       {feature.description}
                     </p>
                   </div>
